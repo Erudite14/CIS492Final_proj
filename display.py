@@ -51,24 +51,23 @@ def buildStockDict() -> dict[str, StockIndex]:
 
 def displayBondInfo() -> None:
     bond_data = get_gov_bond_data()
-    indexes = {
-            "Bills": ("^GSPC", "S&P 500"),
-            "Bonds": ("^DJI", "Dow Jones"),
-            "Notes": ("^IXIC", "Nasdaq Composite")
-        }#----
-    return {}
+    print(f"Bills: {bond_data.get('Bill')}")
+    print(f"Notes: {bond_data.get('Note')}")
+    print(f"Bonds: {bond_data.get('Bond')}")
+
+    return
 
 
 def displayMoneyInfo() -> dict:
     money_data = get_money_data()
-    print(f"Dollar (USD): {money_data.get('USD')}")
+    print(f"Euro (EUR): {money_data.get('EUR')}")
     print(f"Japanese yen (JPY): {money_data.get('JPY')}")
     print(f"Pound sterling (GBP): {money_data.get('GBP')}")
     print(f"Canadian dollar (CAD): {money_data.get('CAD')}")
     print(f"Swedish krona (SEK): {money_data.get('SEK')}")
     print(f"Swiss franc (CHF): {money_data.get('CHF')}")
 
-    plt.plot(x=range(len(money_data.get('list'))), y=money_data.get('list'))
+    plt.plot(range(len(money_data.get('list'))), money_data.get('list'))
     plt.xlabel("Days (last 30 calendar days)")
     plt.ylabel("DXY Closing Price")
 

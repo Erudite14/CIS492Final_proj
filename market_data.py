@@ -123,23 +123,28 @@ def get_money_data() -> dict:
 
 
 
-    def get_rate_to_usd(target_currency):
-        target = target_currency.upper()
-        url = f"https://frankfurter.app{target}"
+    def get_rate_to_usd():
+        url = f"https://api.frankfurter.dev/v2/rates"
         
         response = requests.get(url)
-        response.raise_for_status()
+        #response.raise_for_status()
         data = response.json()
-        
-        return data["rates"][target]
 
-    summary_dict.update({"USD": get_rate_to_usd("USD")})
-    summary_dict.update({"JPY": get_rate_to_usd("JPY")})
-    summary_dict.update({"GBP": get_rate_to_usd("GBP")})
-    summary_dict.update({"CAD": get_rate_to_usd("CAD")})
-    summary_dict.update({"SEK": get_rate_to_usd("SEK")})
-    summary_dict.update({"CHF": get_rate_to_usd("CHF")})
+        rates = {row["quote"]: row["rate"] for row in data}
+        #print(rates)
+        return rates
+
+    
+    get_rate_to_usd()
+    
+    summary_dict.update({"EUR": get_rate_to_usd()["EUR"]})
+    summary_dict.update({"JPY": get_rate_to_usd()["JPY"]})
+    summary_dict.update({"GBP": get_rate_to_usd()["GBP"]})
+    summary_dict.update({"CAD": get_rate_to_usd()["CAD"]})
+    summary_dict.update({"SEK": get_rate_to_usd()["SEK"]})
+    summary_dict.update({"CHF": get_rate_to_usd()["CHF"]})
     summary_dict.update({"list": get_dxy_closing_prices()})
+    
 
     return summary_dict
     
